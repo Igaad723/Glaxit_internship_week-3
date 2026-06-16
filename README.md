@@ -1,4 +1,4 @@
-# Quote Scraping and Data Cleaning # Quote Scraping and Text Cleaning Project
+# Quote Scraping and Data Cleaning 
 
 ## Introduction
 

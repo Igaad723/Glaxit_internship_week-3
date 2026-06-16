@@ -5,7 +5,7 @@ import os
 
 BASE_URL = "https://quotes.toscrape.com/page/{}/"
 
-def scrape():
+def crawl():
     all_data = []
     seen = set()
 
@@ -13,7 +13,7 @@ def scrape():
 
     while True:
         url = BASE_URL.format(page)
-        print(f"Scraping page {page}...")
+        print(f"Crawling page {page}...")
 
         res = requests.get(url)
         if res.status_code != 200:
@@ -44,10 +44,10 @@ def scrape():
     os.makedirs("data", exist_ok=True)
 
     df = pd.DataFrame(all_data)
-    df.to_csv("data/posts.csv", index=False)
+    df.to_csv("data/crawled_posts.csv", index=False)
 
-    print("Scraping completed. Data saved to data/posts.csv")
+    print("Crawling completed. Data saved to data/crawled_posts.csv")
 
 
 if __name__ == "__main__":
-    scrape()
+    crawl()
